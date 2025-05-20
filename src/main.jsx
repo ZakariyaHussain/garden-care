@@ -6,12 +6,35 @@ import {
   createBrowserRouter,
   RouterProvider,
 } from "react-router";
+import MainLayout from './Layouts/MainLayout.jsx';
+import Home from './Components/Home.jsx';
+import AllPlants from './Components/AllPlants.jsx';
+import Login from './Components/Login.jsx';
+import Register from './Components/Register.jsx';
 
 
 const router = createBrowserRouter([
   {
     path: "/",
-    element: <div>Hello World</div>,
+    Component: MainLayout,
+    children: [
+      {
+        index: true,
+        Component: Home
+      },
+      {
+        path: "allplants",
+        Component: AllPlants
+      },
+      {
+        path: "login",
+        Component: Login
+      },
+      {
+        path: "register",
+        Component: Register
+      }
+    ]
   },
 ]);
 
