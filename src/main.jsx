@@ -11,12 +11,14 @@ import Home from './Components/Home.jsx';
 import AllPlants from './Components/AllPlants.jsx';
 import Login from './Components/Login.jsx';
 import Register from './Components/Register.jsx';
+import Error from './Components/Error.jsx';
 
 
 const router = createBrowserRouter([
   {
     path: "/",
     Component: MainLayout,
+    errorElement: <Error></Error>,
     children: [
       {
         index: true,
