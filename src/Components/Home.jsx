@@ -1,9 +1,12 @@
 import React from 'react';
+import Navbar from './Header/Navbar';
+import Banner from './Header/Banner';
 
 const Home = () => {
     return (
         <div>
-            <h1>Home</h1>
+            
+            <Banner></Banner>
         </div>
     );
 };
