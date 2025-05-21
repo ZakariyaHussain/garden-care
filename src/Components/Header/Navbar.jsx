@@ -5,6 +5,7 @@ const Navbar = () => {
      const links = <>
         <li><NavLink to='/'>Home</NavLink></li>
         <li><NavLink to='/allplants'>All Plants</NavLink></li>
+        <li><NavLink to='/login'>Login</NavLink></li>
         
         {/* dashboard normally visible but not actionable before login */}
         {/* <li><NavLink to='/dashboard'>Dashboard</NavLink></li> */}
