@@ -3,12 +3,15 @@ import { Link } from 'react-router';
 
 const Register = () => {
 
+    const handleRegister = e => {
+        e.preventDefault();
+    }
     
     return (
         <div className="card bg-base-100 w-full max-w-sm mx-auto mt-10 shrink-0 shadow-2xl">
             <h1 className="text-center text-5xl font-bold">Register now!</h1>
             <div className="card-body">
-                <form className="fieldset">
+                <form onSubmit={handleRegister} className="fieldset">
                     <label className="label">Name</label>
                     <input type="text" name='name' className="input" placeholder="Name" />
                     <label className="label">Email</label>
