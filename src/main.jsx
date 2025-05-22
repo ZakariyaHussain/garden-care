@@ -8,10 +8,15 @@ import {
 } from "react-router";
 import MainLayout from './Layouts/MainLayout.jsx';
 import Home from './Components/Home.jsx';
-import AllPlants from './Components/AllPlants.jsx';
+import AllPlants from './Components/Pages/AllPlants.jsx';
 import Login from './Components/Login.jsx';
 import Register from './Components/Register.jsx';
 import Error from './Components/Error.jsx';
+import AuthProvider from './Contexts/AuthProvider.jsx';
+import PrivateRoute from './Routes/PrivateRoute.jsx';
+import AddPlant from './Components/Pages/AddPlant.jsx';
+import MyPlants from './Components/Pages/MyPlants.jsx';
+
 
 
 const router = createBrowserRouter([
@@ -29,6 +34,14 @@ const router = createBrowserRouter([
         Component: AllPlants
       },
       {
+        path: "addplant",
+        element: <PrivateRoute><AddPlant></AddPlant></PrivateRoute>
+      },
+      {
+        path: "myplants",
+        element: <PrivateRoute><MyPlants></MyPlants></PrivateRoute>
+      },
+      {
         path: "login",
         Component: Login
       },
@@ -42,6 +55,8 @@ const router = createBrowserRouter([
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <AuthProvider>
+      <RouterProvider router={router} />
+    </AuthProvider>
   </StrictMode>,
 )

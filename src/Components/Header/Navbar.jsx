@@ -1,12 +1,23 @@
-import React from 'react';
+import React, { use } from 'react';
 import { Link, NavLink } from 'react-router';
+import { AuthContext } from '../../Contexts/AuthContext';
 
 const Navbar = () => {
-     const links = <>
+
+    const { user, userSignOut } = use(AuthContext);
+    //console.log(user, userSignOut);
+    const links = <>
         <li><NavLink to='/'>Home</NavLink></li>
         <li><NavLink to='/allplants'>All Plants</NavLink></li>
+        <li><NavLink to='/addplant'>Add Plant</NavLink></li>
+        {
+            user && <>
+            <li><NavLink to='/myplants'>My Plants</NavLink></li>
+            </>
+        }
         
-        
+
+
         {/* dashboard normally visible but not actionable before login */}
         {/* <li><NavLink to='/dashboard'>Dashboard</NavLink></li> */}
         {/* if don't login not visible these link */}
@@ -16,9 +27,18 @@ const Navbar = () => {
             <li><NavLink to='/profile'>Profile</NavLink></li>
             </>
         } */}
-        
-        
+
     </>
+    const handleSignout = () => {
+        userSignOut()
+            .then(() => {
+                console.log('Signout Successful');
+            })
+            .then(error => {
+                console.log(error);
+            })
+    }
+
     return (
         <div className="navbar bg-base-100 shadow-sm">
             <div className="navbar-start">
@@ -43,14 +63,17 @@ const Navbar = () => {
                     }
                 </ul>
             </div>
+
             <div className="navbar-end">
-                <Link to='/login'> <button className='btn mr-4'>Login</button></Link>
-                <Link to='/register'> <button className='btn'>Register</button></Link>
-                
+                {user ? <>
+                    {/* <span>{user.displayName}</span> for hover effect */}
+                    <span>{user.photoURL}</span>
+                    <a onClick={handleSignout} className="btn">Logout</a>
+                </> : <>
+                    <Link to='/login'> <button className='btn mr-4'>Login</button></Link>
+                    <Link to='/register'> <button className='btn'>Register</button></Link>
+                </>}
             </div>
-            {/* <div className="navbar-end">
-                {user ? <><span>{user.email}</span><a onClick={handleSignout} className="btn">Logout</a></> : <Link to='/login'> <button>Login</button></Link>}
-            </div> */}
         </div>
     );
 };

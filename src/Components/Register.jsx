@@ -1,10 +1,31 @@
-import React from 'react';
-import { Link } from 'react-router';
+
+import React, { use } from 'react';
+import { Link, useNavigate } from 'react-router';
+import { AuthContext } from '../Contexts/AuthContext';
+
 
 const Register = () => {
+    const { createUser }= use(AuthContext);
+    const navigate = useNavigate();
+    //console.log(userInfo);
 
     const handleRegister = e => {
         e.preventDefault();
+        const name = e.target.name.value;
+        const email = e.target.email.value;
+        const photo = e.target.photoUrl.value;
+        const password = e.target.password.value;
+        //console.log(name, email, photo, password);
+
+        createUser(name, email, photo, password)
+        .then(result => {
+            console.log('registration success', result.value);
+            navigate('/');
+            //need success message show
+        })
+        .then(error => {
+            console.log(error);
+        })
     }
     
     return (
@@ -17,7 +38,7 @@ const Register = () => {
                     <label className="label">Email</label>
                     <input type="email" name='email' className="input" placeholder="Email" />
                     <label className="label">Photo URL</label>
-                    <input type="text" name='photourl' className="input" placeholder="Photo URL" />
+                    <input type="text" name='photoUrl' className="input" placeholder="Photo URL" />
                     <label className="label">Password</label>
                     <input type="password" name='password' pattern='(?=.*[a-z])(?=.*[A-Z]).{6,}' className="input" placeholder="Password" />
                     <div><a className="link link-hover">Forgot password?</a></div>
