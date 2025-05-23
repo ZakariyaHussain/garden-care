@@ -33,10 +33,10 @@ const AddPlant = () => {
             {/* form */}
             <form onSubmit={handlePlantForm}>
                 <div className='grid grid-cols-1 md:grid-cols-2 gap-6'>
-                    <fieldset className="fieldset bg-base-200 border-base-300 rounded-box border p-4">
+                    {/* <fieldset className="fieldset bg-base-200 border-base-300 rounded-box border p-4">
                         <label className="label">Image</label>
                         <img className='w-full max-h-[350px]' src="https://i.ibb.co/4nQ9KpMp/pexels-dannaputra-32173675.jpg" alt="" />
-                    </fieldset>
+                    </fieldset> */}
                     <fieldset className="fieldset bg-base-200 border-base-300 rounded-box border p-4">
                         <label className="label">Plant Name</label>
                         <input type="text" name='name' className="input w-full" placeholder="Enter plant name" />
