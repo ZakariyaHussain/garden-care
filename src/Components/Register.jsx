@@ -7,7 +7,7 @@ import { AuthContext } from '../Contexts/AuthContext';
 const Register = () => {
     const { createUser }= use(AuthContext);
     const navigate = useNavigate();
-    //console.log(userInfo);
+    
 
     const handleRegister = e => {
         e.preventDefault();
@@ -15,7 +15,7 @@ const Register = () => {
         const email = e.target.email.value;
         const photo = e.target.photoUrl.value;
         const password = e.target.password.value;
-        //console.log(name, email, photo, password);
+        
 
         createUser(name, email, photo, password)
         .then(result => {
@@ -24,7 +24,7 @@ const Register = () => {
             //need success message show
         })
         .then(error => {
-            console.log(error);
+            //console.log(error);
         })
     }
     

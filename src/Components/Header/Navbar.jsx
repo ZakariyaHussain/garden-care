@@ -10,32 +10,22 @@ const Navbar = () => {
         <li><NavLink to='/'>Home</NavLink></li>
         <li><NavLink to='/allplants'>All Plants</NavLink></li>
         <li><NavLink to='/addplant'>Add Plant</NavLink></li>
-        {
+        <li><NavLink to='/myplants'>My Plants</NavLink></li>
+        {/* {
             user && <>
             <li><NavLink to='/myplants'>My Plants</NavLink></li>
             </>
-        }
-        
-
-
-        {/* dashboard normally visible but not actionable before login */}
-        {/* <li><NavLink to='/dashboard'>Dashboard</NavLink></li> */}
-        {/* if don't login not visible these link */}
-        {/* {
-            user && <>
-            <li><NavLink to='/orders'>Orders</NavLink></li>
-            <li><NavLink to='/profile'>Profile</NavLink></li>
-            </>
         } */}
+        
 
     </>
     const handleSignout = () => {
         userSignOut()
             .then(() => {
-                console.log('Signout Successful');
+                //console.log('Signout Successful');
             })
             .then(error => {
-                console.log(error);
+                //console.log(error);
             })
     }
 
@@ -54,7 +44,7 @@ const Navbar = () => {
                         }
                     </ul>
                 </div>
-                <a className="btn btn-ghost text-xl">Gardening</a>
+                <a className="btn btn-ghost text-xl">Garden<span className='text-green-400'>Care</span></a>
             </div>
             <div className="navbar-center hidden lg:flex">
                 <ul className="menu menu-horizontal px-1">
@@ -66,8 +56,9 @@ const Navbar = () => {
 
             <div className="navbar-end">
                 {user ? <>
-                    {/* <span>{user.displayName}</span> for hover effect */}
+                    
                     <span>{user.photoURL}</span>
+                    {/* <span className={`hover:${user.displayName}`}>{user.photoURL}</span> */}
                     <a onClick={handleSignout} className="btn">Logout</a>
                 </> : <>
                     <Link to='/login'> <button className='btn mr-4'>Login</button></Link>

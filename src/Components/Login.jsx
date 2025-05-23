@@ -16,13 +16,13 @@ const Login = () => {
 
         userLogin(email, password)
             .then(result => {
-                console.log('logged in success', result.user);
+                //console.log('logged in success', result.user);
                 navigate(location?.state || '/');
                 return (result.user);
 
             })
             .catch(error => {
-                console.log('error', error.message);
+                //console.log('error', error.message);
                 return (error.message);
             })
     }
@@ -31,11 +31,12 @@ const Login = () => {
     const handleGoogleLogin = () => {
         userGoogleLogin()
             .then(result => {
-                console.log(result.user);
-                //return (result.user);
+                //console.log(result.user);
+                navigate(location?.state || '/');
+                return (result.user);
             })
             .catch(error => {
-                console.log(error);
+                //console.log(error);
                 //return (error.message);
             })
     }
