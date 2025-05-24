@@ -1,13 +1,16 @@
 import React from 'react';
+import { useLoaderData } from 'react-router';
 
 const AllPlants = () => {
+    const plants = useLoaderData();
+    //const { plantName, category, watering } = plants;
+    console.log(plants);
     return (
         <div className="overflow-x-auto rounded-box border border-base-content/5 bg-base-100 px-10 my-20">
             <table className="table">
                 {/* head */}
                 <thead>
                     <tr>
-                        <th>SL</th>
                         <th>Plant Name</th>
                         <th>Category</th>
                         <th>Watering Frequency</th>
@@ -15,26 +18,27 @@ const AllPlants = () => {
                 </thead>
                 <tbody>
                     {/* row 1 */}
-                    <tr>
-                        <th>1</th>
-                        <td>Cy Ganderton</td>
-                        <td>Quality Control Specialist</td>
-                        <td>Blue</td>
-                    </tr>
+                    {
+                        plants.map(plant => <tr key={plant._id} plant={plant}>
+                            <td>{plant.plantName}</td>
+                            <td>{plant.category}</td>
+                            <td>{plant.watering}</td>
+                        </tr>)
+                    }
                     {/* row 2 */}
-                    <tr>
+                    {/* <tr>
                         <th>2</th>
                         <td>Hart Hagerty</td>
                         <td>Desktop Support Technician</td>
                         <td>Purple</td>
-                    </tr>
+                    </tr> */}
                     {/* row 3 */}
-                    <tr>
+                    {/* <tr>
                         <th>3</th>
                         <td>Brice Swyre</td>
                         <td>Tax Accountant</td>
                         <td>Red</td>
-                    </tr>
+                    </tr> */}
                 </tbody>
             </table>
             <button className='btn w-full bg-green-300 text-green-950 mt-10'>View Details</button>

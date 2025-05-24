@@ -33,6 +33,7 @@ const router = createBrowserRouter([
       },
       {
         path: "allplants",
+        loader: () => fetch('http://localhost:3000/addplant'),
         Component: AllPlants
       },
       {
