@@ -12,6 +12,7 @@ const AddPlant = () => {
         //console.log(plantData);
 
         //send plant data to the db
+        //
         fetch('http://localhost:3000/addplant', {
             method: 'POST',
             headers: {
@@ -48,7 +49,7 @@ const AddPlant = () => {
                     </fieldset> */}
                     <fieldset className="fieldset bg-base-200 border-base-300 rounded-box border p-4">
                         <label className="label">Plant Name</label>
-                        <input type="text" name='name' className="input w-full" placeholder="Enter plant name" />
+                        <input type="text" name='plantName' className="input w-full" placeholder="Enter plant name" />
                     </fieldset>
                     <fieldset className="fieldset bg-base-200 border-base-300 rounded-box border p-4">
                         <label className="label">Category</label>
@@ -64,7 +65,7 @@ const AddPlant = () => {
                     </fieldset>
                     <fieldset className="fieldset bg-base-200 border-base-300 rounded-box border p-4">
                         <label className="label">Care Level</label>
-                        <select className=' bg-base-100 border border-base-300 rounded p-2' name="category">
+                        <select className=' bg-base-100 border border-base-300 rounded p-2' name="careLevel">
                             <option value="easy">Easy</option>
                             <option value="moderate">Moderate</option>
                             <option value="difficult">Difficult</option>
@@ -92,7 +93,7 @@ const AddPlant = () => {
                     </fieldset>
                     <fieldset className="fieldset bg-base-200 border-base-300 rounded-box border p-4">
                         <label className="label">User Name</label>
-                        <input type="text" name='name' className="input w-full" placeholder="Enter your name" />
+                        <input type="text" name='userName' className="input w-full" placeholder="Enter your name" />
                     </fieldset>
 
                 </div>

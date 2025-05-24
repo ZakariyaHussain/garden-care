@@ -7,7 +7,7 @@ import {
   RouterProvider,
 } from "react-router";
 import MainLayout from './Layouts/MainLayout.jsx';
-import Home from './Components/Home.jsx';
+import Home from './Components/Pages/Home.jsx';
 import AllPlants from './Components/Pages/AllPlants.jsx';
 import Login from './Components/Login.jsx';
 import Register from './Components/Register.jsx';
@@ -16,6 +16,7 @@ import AuthProvider from './Contexts/AuthProvider.jsx';
 import PrivateRoute from './Routes/PrivateRoute.jsx';
 import AddPlant from './Components/Pages/AddPlant.jsx';
 import MyPlants from './Components/Pages/MyPlants.jsx';
+import PlantDetails from './Components/Pages/PlantDetails.jsx';
 
 
 
@@ -27,6 +28,7 @@ const router = createBrowserRouter([
     children: [
       {
         index: true,
+        loader: () => fetch('http://localhost:3000/addplant'),
         Component: Home
       },
       {
@@ -40,6 +42,11 @@ const router = createBrowserRouter([
       {
         path: "myplants",
         element: <PrivateRoute><MyPlants></MyPlants></PrivateRoute>
+      },
+      {
+        path: "plantdetails",
+        loader: () => fetch('http://localhost:3000/addplant'),
+        element: <PrivateRoute><PlantDetails></PlantDetails></PrivateRoute>
       },
       {
         path: "login",
