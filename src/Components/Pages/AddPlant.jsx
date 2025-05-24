@@ -1,4 +1,5 @@
 import React from 'react';
+import Swal from 'sweetalert2';
 
 const AddPlant = () => {
 
@@ -7,23 +8,31 @@ const AddPlant = () => {
         const form = e.target;
         const formData = new FormData(form);
         const plantData = Object.fromEntries(formData.entries());
-        // console.log(formData.entries());
-        console.log(plantData);
+        //console.log(formData.entries());
+        //console.log(plantData);
 
         //send plant data to the db
-        fetch("http://localhost:3000/addplant", {
+        fetch('http://localhost:3000/addplant', {
             method: 'POST',
             headers: {
                 'content-type': 'application/json'
             },
             body: JSON.stringify(plantData),
         })
-        .then(res => res.json())
-        .then(data => {
-            console.log('after adding plant data to the db', data);
-        })
+            .then(res => res.json())
+            .then(data => {
+                console.log('after adding plant data to the db', data);
+                Swal.fire({
+                    position: "top-end",
+                    icon: "success",
+                    title: "New plant added successfully",
+                    showConfirmButton: false,
+                    timer: 1500
+                });
+            })
 
     }
+
     return (
         <div className='p-25'>
             <div className='text-center px-16 mb-10'>
@@ -85,7 +94,7 @@ const AddPlant = () => {
                         <label className="label">User Name</label>
                         <input type="text" name='name' className="input w-full" placeholder="Enter your name" />
                     </fieldset>
-                    
+
                 </div>
                 <div>
                     <fieldset className="fieldset bg-base-200 border-base-300 rounded-box border p-4 my-6">

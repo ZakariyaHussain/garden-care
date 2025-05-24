@@ -1,6 +1,7 @@
 import React, { use } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { AuthContext } from '../Contexts/AuthContext';
+import Swal from 'sweetalert2';
 
 const Login = () => {
 
@@ -18,11 +19,24 @@ const Login = () => {
             .then(result => {
                 //console.log('logged in success', result.user);
                 navigate(location?.state || '/');
+                Swal.fire({
+                    position: "top-end",
+                    icon: "success",
+                    title: "You are Login successfully",
+                    showConfirmButton: false,
+                    timer: 2500
+                });
                 return (result.user);
 
             })
             .catch(error => {
                 //console.log('error', error.message);
+                Swal.fire({
+                    icon: "error",
+                    title: "Oops...",
+                    text: "Something went wrong!",
+                    timer: 2500
+                });
                 return (error.message);
             })
     }
@@ -33,11 +47,24 @@ const Login = () => {
             .then(result => {
                 //console.log(result.user);
                 navigate(location?.state || '/');
+                Swal.fire({
+                    position: "top-end",
+                    icon: "success",
+                    title: "You are Login successfully",
+                    showConfirmButton: false,
+                    timer: 2500
+                });
                 return (result.user);
             })
             .catch(error => {
-                //console.log(error);
-                //return (error.message);
+                console.log(error);
+                Swal.fire({
+                    icon: "error",
+                    title: "Oops...",
+                    text: "Wrong email or password! Try again later",
+                    timer: 2500
+                });
+                return (error.message);
             })
     }
 

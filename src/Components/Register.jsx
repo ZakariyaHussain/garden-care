@@ -2,12 +2,13 @@
 import React, { use } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { AuthContext } from '../Contexts/AuthContext';
+import Swal from 'sweetalert2';
 
 
 const Register = () => {
-    const { createUser }= use(AuthContext);
+    const { createUser } = use(AuthContext);
     const navigate = useNavigate();
-    
+
 
     const handleRegister = e => {
         e.preventDefault();
@@ -15,19 +16,26 @@ const Register = () => {
         const email = e.target.email.value;
         const photo = e.target.photoUrl.value;
         const password = e.target.password.value;
-        
+
 
         createUser(name, email, photo, password)
-        .then(result => {
-            console.log('registration success', result.value);
-            navigate('/');
-            //need success message show
-        })
-        .then(error => {
-            //console.log(error);
-        })
+            .then(result => {
+                console.log('registration success', result.value);
+                navigate('/');
+                Swal.fire({
+                    position: "top-end",
+                    icon: "success",
+                    title: "Your registration is success",
+                    showConfirmButton: false,
+                    timer: 2500
+                });
+                
+            })
+            .then(error => {
+                console.log(error);
+            })
     }
-    
+
     return (
         <div className="card bg-base-100 w-full max-w-sm mx-auto mt-10 shrink-0 shadow-2xl">
             <h1 className="text-center text-5xl font-bold">Register now!</h1>
@@ -42,7 +50,7 @@ const Register = () => {
                     <label className="label">Password</label>
                     <input type="password" name='password' pattern='(?=.*[a-z])(?=.*[A-Z]).{6,}' className="input" placeholder="Password" />
                     <div><a className="link link-hover">Forgot password?</a></div>
-                    <button className="btn btn-neutral mt-4">Login</button>
+                    <button className="btn btn-neutral mt-4">Submit Now</button>
                 </form>
                 <p>Have an account? Please <Link to='/login' className='text-xl text-blue-500 underline'> Login </Link> now</p>
                 {/* Google */}

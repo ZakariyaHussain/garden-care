@@ -1,6 +1,8 @@
 import React, { use } from 'react';
 import { Link, NavLink } from 'react-router';
 import { AuthContext } from '../../Contexts/AuthContext';
+import './Header.css'
+import Swal from 'sweetalert2';
 
 const Navbar = () => {
 
@@ -16,16 +18,23 @@ const Navbar = () => {
             <li><NavLink to='/myplants'>My Plants</NavLink></li>
             </>
         } */}
-        
-
     </>
+
+    //dark mode
+    // function darkMode () {
+    //     var element = document.body;
+    //     element.classList.toggle("dark-mode");
+    // }
+
     const handleSignout = () => {
         userSignOut()
             .then(() => {
-                //console.log('Signout Successful');
+                console.log('Signout Successful');
+                
             })
             .then(error => {
-                //console.log(error);
+                console.log(error);
+                return (error.message);
             })
     }
 
@@ -56,14 +65,15 @@ const Navbar = () => {
 
             <div className="navbar-end">
                 {user ? <>
-                    
+
                     <span>{user.photoURL}</span>
                     {/* <span className={`hover:${user.displayName}`}>{user.photoURL}</span> */}
                     <a onClick={handleSignout} className="btn">Logout</a>
                 </> : <>
                     <Link to='/login'> <button className='btn mr-4'>Login</button></Link>
-                    <Link to='/register'> <button className='btn'>Register</button></Link>
+                    <Link to='/register'> <button className='btn mr-4'>Register</button></Link>
                 </>}
+                {/* <button onclick={darkMode()} className='btn'>dark mode</button> */}
             </div>
         </div>
     );
