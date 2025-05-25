@@ -14,6 +14,7 @@ const AllPlants = () => {
                         <th>Plant Name</th>
                         <th>Category</th>
                         <th>Watering Frequency</th>
+                        <th>Know About Plant</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -23,6 +24,7 @@ const AllPlants = () => {
                             <td>{plant.plantName}</td>
                             <td>{plant.category}</td>
                             <td>{plant.watering}</td>
+                            <td><button className="btn bg-green-500 text-white">View Details</button></td>
                         </tr>)
                     }
                     {/* row 2 */}
@@ -41,7 +43,7 @@ const AllPlants = () => {
                     </tr> */}
                 </tbody>
             </table>
-            <button className='btn w-full bg-green-300 text-green-950 mt-10'>View Details</button>
+            {/* <button className='btn w-full bg-green-300 text-green-950 mt-10'>View Details</button> */}
         </div>
     );
 };

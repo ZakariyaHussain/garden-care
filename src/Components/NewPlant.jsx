@@ -15,7 +15,7 @@ const NewPlant = ({plantData}) => {
                 <h2 className="card-title">{plantName}</h2>
                 <p>{description}</p>
                 <div className="card-actions">
-                    <Link to='/plantdetails'><button className="btn btn-primary">View Details</button></Link>
+                    <Link to='/plantdetails'><button className="btn bg-green-500 text-white">View Details</button></Link>
                 </div>
             </div>
         </div>
