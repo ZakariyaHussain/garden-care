@@ -42,6 +42,7 @@ const router = createBrowserRouter([
       },
       {
         path: "myplants",
+        loader: () => fetch('http://localhost:3000/addplant'),
         element: <PrivateRoute><MyPlants></MyPlants></PrivateRoute>
       },
       {

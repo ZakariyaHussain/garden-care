@@ -22,7 +22,7 @@ const Home = () => {
                     <h1 className='text-[25px] font-bold'>New Plant</h1>
                     <p>New plants improve air quality, support wildlife, and prevent soil erosion. They provide food, medicine, and shade while enhancing natural beauty. Planting more helps fight climate change and maintain ecological balance, making the environment healthier and life more sustainable for future generations.</p>
                 </div>
-                <div className='grid grid-cols-2 md:grid-cols-3'>
+                <div className='grid grid-cols-2 md:grid-cols-3 gap-6'>
                     {
                         plantsData.map(plantData => <NewPlant key={plantData._id} plantData={plantData}></NewPlant>)
                     }
