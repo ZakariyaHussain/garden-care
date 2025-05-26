@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router';
 import Swal from 'sweetalert2';
 
-const MyPlantsCard = ({ plant }) => {
+const MyPlantsCard = ({ plant, plants, setPlants }) => {
     const { _id, photo, plantName, description } = plant;
     //console.log(plant);
 
@@ -18,7 +18,7 @@ const MyPlantsCard = ({ plant }) => {
             cancelButtonColor: "#d33",
             confirmButtonText: "Yes, delete it!"
         }).then((result) => {
-            console.log(result.isConfirmed);
+            //console.log(result.isConfirmed);
             if (result.isConfirmed) {
                 //start deleting
                 fetch(`http://localhost:3000/addplant/${_id}`, {
@@ -27,11 +27,18 @@ const MyPlantsCard = ({ plant }) => {
                     .then(res => res.json())
                     .then(data => {
                         //console.log('after delete', data);
-                        Swal.fire({
-                            title: "Deleted!",
-                            text: "Your file has been deleted.",
-                            icon: "success"
-                        });
+                        if (data.deletedCount) {
+                            Swal.fire({
+                                title: "Deleted!",
+                                text: "Your plant has been deleted.",
+                                icon: "success"
+                            });
+
+                            // remove delete plant from ui
+                            const remainingPlants = plants.filter(deletePlant => deletePlant._id !== _id);
+                            setPlants(remainingPlants);
+                        }
+
                     })
 
             }
@@ -49,7 +56,7 @@ const MyPlantsCard = ({ plant }) => {
                 <h2 className="card-title">{plantName}</h2>
                 <p>{description}</p>
                 <div className="card-actions">
-                    <Link to='/plantdetails'><button className="btn bg-green-500 text-white">Update</button></Link>
+                    <Link to={`/update/${_id}`}><button className="btn bg-green-500 text-white">Update</button></Link>
                     <button onClick={() => handleDelete(_id)} className="btn bg-green-500 text-white">Delete</button>
 
                 </div>

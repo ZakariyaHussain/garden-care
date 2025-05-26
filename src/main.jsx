@@ -17,6 +17,8 @@ import PrivateRoute from './Routes/PrivateRoute.jsx';
 import AddPlant from './Components/Pages/AddPlant.jsx';
 import MyPlants from './Components/Pages/MyPlants.jsx';
 import PlantDetails from './Components/Pages/PlantDetails.jsx';
+import Update from './Components/Pages/Update.jsx';
+
 
 
 
@@ -46,9 +48,14 @@ const router = createBrowserRouter([
         element: <PrivateRoute><MyPlants></MyPlants></PrivateRoute>
       },
       {
-        path: "plantdetails",
-        loader: () => fetch('http://localhost:3000/addplant'),
+        path: "plantdetails/:id",
+        loader: ({params}) => fetch(`http://localhost:3000/addplant/${params.id}`),
         element: <PrivateRoute><PlantDetails></PlantDetails></PrivateRoute>
+      },
+      {
+        path: "update/:id",
+        loader: ({params}) => fetch(`http://localhost:3000/addplant/${params.id}`),
+        Component: Update
       },
       {
         path: "login",

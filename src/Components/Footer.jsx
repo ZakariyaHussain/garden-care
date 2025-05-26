@@ -3,7 +3,7 @@ import { FaFacebook, FaGithub, FaLinkedin } from 'react-icons/fa';
 
 const Footer = () => {
     return (
-        <footer className="footer sm:footer-horizontal bg-neutral text-neutral-content items-center p-4">
+        <footer className="footer sm:footer-horizontal bg-neutral text-neutral-content items-center p-4 mt-16">
             <aside className="grid-flow-col items-center">
                 <p>Copyright © {new Date().getFullYear()} - All right reserved</p>
                 <a href='https://www.termsfeed.com/blog/sample-terms-and-conditions-template/' target='_blank' className="underline link link-hover">Terms and Conditions</a>

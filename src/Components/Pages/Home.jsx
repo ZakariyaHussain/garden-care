@@ -1,12 +1,15 @@
-import React, { useState } from 'react';
+
 import Navbar from '../Header/Navbar';
 import Banner from '../Header/Banner';
 import { useLoaderData } from 'react-router';
 import NewPlant from '../NewPlant';
+import PlantMistakes from '../PlantMistakes';
+
 
 
 const Home = () => {
     const plantsData = useLoaderData();
+    // const [plantsData, setPlantsData] = useState(initialPlantsData);
     //console.log(plantsData);
     // const [isDarkMode, setIsDarkMode] = useState(false);
 
@@ -15,8 +18,9 @@ const Home = () => {
     // };
 
     return (
-        <div>
+        <div className='px-5 mx-auto'>
             <Banner></Banner>
+            {/* New Plant */}
             <div>
                 <div className='text-center px-16 my-20'>
                     <h1 className='text-[25px] font-bold'>New Plant</h1>
@@ -24,10 +28,16 @@ const Home = () => {
                 </div>
                 <div className='grid grid-cols-2 md:grid-cols-3 gap-6'>
                     {
-                        plantsData.map(plantData => <NewPlant key={plantData._id} plantData={plantData}></NewPlant>)
+                        plantsData.map(plantData => <NewPlant 
+                            key={plantData._id}
+                            // plantsData={plantsData}
+                            // setPlantsData={setPlantsData} 
+                            plantData={plantData}></NewPlant>)
                     }
                 </div>
             </div>
+            {/* Plant Mistakes */}
+            <PlantMistakes></PlantMistakes>
         </div>
     );
 };
