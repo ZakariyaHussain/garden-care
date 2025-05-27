@@ -4,7 +4,7 @@ import { Link } from 'react-router';
 const NewPlant = ({plantData}) => {
     const {_id, photo, plantName, description} = plantData;
     return (
-        <div className="card bg-base-100 shadow-sm border-2">
+        <div className="card bg-transparent shadow-sm border-2">
             <figure className="px-10 pt-10">
                 <img
                     src={photo}

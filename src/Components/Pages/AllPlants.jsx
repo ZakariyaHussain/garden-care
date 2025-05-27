@@ -3,10 +3,9 @@ import { Link, useLoaderData } from 'react-router';
 
 const AllPlants = () => {
     const plants = useLoaderData();
-    //const { plantName, category, watering } = plants;
-    //console.log(plants);
+    
     return (
-        <div className="overflow-x-auto rounded-box border border-base-content/5 bg-base-100 px-5 my-20">
+        <div className="overflow-x-auto rounded-box border border-base-content/5 px-5 my-20">
             <table className="table">
                 {/* head */}
                 <thead>

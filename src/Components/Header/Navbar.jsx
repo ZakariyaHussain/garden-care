@@ -3,43 +3,43 @@ import { Link, NavLink } from 'react-router';
 import { AuthContext } from '../../Contexts/AuthContext';
 import './Header.css'
 import Swal from 'sweetalert2';
+import { MdDarkMode } from "react-icons/md";
+import { CiLight } from "react-icons/ci";
 
 const Navbar = () => {
 
     const { user, userSignOut } = use(AuthContext);
+    const photo = user.photoURL;
+    console.log(photo);
     //console.log(user, userSignOut);
     const links = <>
         <li><NavLink to='/'>Home</NavLink></li>
         <li><NavLink to='/allplants'>All Plants</NavLink></li>
         <li><NavLink to='/addplant'>Add Plant</NavLink></li>
         <li><NavLink to='/myplants'>My Plants</NavLink></li>
-        {/* {
-            user && <>
-            <li><NavLink to='/myplants'>My Plants</NavLink></li>
-            </>
-        } */}
+
     </>
 
     //dark mode
-    // function darkMode () {
-    //     var element = document.body;
-    //     element.classList.toggle("dark-mode");
-    // }
+    const darkMode = () => {
+        const element = document.body;
+        element.classList.toggle("dark-mode");
+    }
 
     const handleSignout = () => {
         userSignOut()
             .then(() => {
-                console.log('Signout Successful');
-                
+                //console.log('Signout Successful');
+
             })
             .then(error => {
-                console.log(error);
+                //console.log(error);
                 return (error.message);
             })
     }
 
     return (
-        <div className="navbar bg-base-100 shadow-sm px-5 mx-auto">
+        <div className="navbar bg-base-100 text-black shadow-sm px-5 mx-auto">
             <div className="navbar-start">
                 <div className="dropdown">
                     <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
@@ -65,15 +65,17 @@ const Navbar = () => {
 
             <div className="navbar-end">
                 {user ? <>
-
-                    <span>{user.photoURL}</span>
-                    {/* <span className={`hover:${user.displayName}`}>{user.photoURL}</span> */}
-                    <a onClick={handleSignout} className="btn">Logout</a>
+                    <div className='flex items-center gap-4'>
+                        <span>{user.photoURL}</span>
+                        <a onClick={handleSignout} className="btn mr-4">Logout</a>
+                    </div>
                 </> : <>
                     <Link to='/login'> <button className='btn mr-4'>Login</button></Link>
                     <Link to='/register'> <button className='btn mr-4'>Register</button></Link>
                 </>}
-                {/* <button onclick={darkMode()} className='btn'>dark mode</button> */}
+                {/* dark mode button */}
+                <button onClick={darkMode} className='btn'>Dark/Light</button>
+
             </div>
         </div>
     );

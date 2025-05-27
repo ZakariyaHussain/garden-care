@@ -11,7 +11,7 @@ const PlantMistakes = () => {
                 {/* card 1 */}
                 <div className='relative'>
                     <img src="https://i.ibb.co/Tqq5RGYw/pexels-karolina-grabowska-4750260.jpg" alt="" />
-                    <div className='w-[80%] h-[200px] absolute -bottom-16 left-[10%] bg-amber-50 px-4 py-6 space-y-2'>
+                    <div className='w-[80%] h-[200px] absolute -bottom-16 left-[10%] bg-amber-50 text-black px-4 py-6 space-y-2'>
                         <h3 className='text-center text-2xl font-bold'>Overwatering</h3>
                         <p>Giving plants too much water drowns the roots and leads to root rot.</p>
                     </div>
@@ -19,7 +19,7 @@ const PlantMistakes = () => {
                 {/* card 2 */}
                 <div className='relative'>
                     <img src="https://i.ibb.co/vxP0Zjs4/young-beautiful-florist-watering-flowers.jpg" alt="" />
-                    <div className='w-[80%] h-[200px] absolute -bottom-16 left-[10%] bg-amber-50 px-4 py-6 space-y-2'>
+                    <div className='w-[80%] h-[200px] absolute -bottom-16 left-[10%] bg-amber-50 text-black px-4 py-6 space-y-2'>
                         <h3 className='text-center text-2xl font-bold'>Underwatering</h3>
                         <p>Neglecting to water plants causes leaves to wilt, dry, and drop off.</p>
                     </div>
@@ -27,7 +27,7 @@ const PlantMistakes = () => {
                 {/* card 3 */}
                 <div className='relative'>
                     <img src="https://i.ibb.co/rfRP6J0x/pexels-shvetsa-5230953.jpg" alt="" />
-                    <div className='w-[80%] h-[200px] absolute -bottom-16 left-[10%] bg-amber-50 px-4 py-6 space-y-2'>
+                    <div className='w-[80%] h-[200px] absolute -bottom-16 left-[10%] bg-amber-50 text-black px-4 py-6 space-y-2'>
                         <h3 className='text-center text-2xl font-bold'>Neglecting Fertilizer</h3>
                         <p>Plants need nutrients—skipping fertilizer can lead to weak or yellowing leaves.</p>
                     </div>
@@ -35,7 +35,7 @@ const PlantMistakes = () => {
                 {/* card 4 */}
                 <div className='relative'>
                     <img src="https://i.ibb.co/cXQcK8VT/pexels-helenalopes-27176055.jpg" alt="" />
-                    <div className='w-[80%] h-[200px] absolute -bottom-16 left-[10%] bg-amber-50 px-4 py-6 space-y-2'>
+                    <div className='w-[80%] h-[200px] absolute -bottom-16 left-[10%] bg-amber-50 text-black px-4 py-6 space-y-2'>
                         <h3 className='text-center text-2xl font-bold'>Using the Wrong Soil</h3>
                         <p>Cactus, orchids, and other plants need specific soil types to thrive.</p>
                     </div>

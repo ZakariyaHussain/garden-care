@@ -11,7 +11,7 @@ const StarterPlants = () => {
                 {/* card 1 */}
                 <div className='relative'>
                     <img src="https://i.ibb.co/QFVJw7T4/pexels-anntarazevich-7299975.jpg" alt="" />
-                    <div className='w-[80%] h-[200px] absolute -bottom-[20%] left-[10%] bg-amber-50 px-4 py-6 space-y-2'>
+                    <div className='w-[80%] h-[200px] absolute -bottom-[20%] left-[10%] bg-amber-50 text-black px-4 py-6 space-y-2'>
                         <h3 className='text-center text-2xl font-bold'>Low Maintenance</h3>
                         <p>They need minimal watering, pruning, and attention—perfect for beginners.</p>
                     </div>
@@ -19,7 +19,7 @@ const StarterPlants = () => {
                 {/* card 2 */}
                 <div className='relative'>
                     <img src="https://i.ibb.co/GQZYHfsg/front-view-happy-couple-with-wheelbarrow.jpg" alt="" />
-                    <div className='w-[80%] h-[200px] absolute -bottom-[20%] left-[10%] bg-amber-50 px-4 py-6 space-y-2'>
+                    <div className='w-[80%] h-[200px] absolute -bottom-[20%] left-[10%] bg-amber-50 text-black px-4 py-6 space-y-2'>
                         <h3 className='text-center text-2xl font-bold'>Cost-Effective</h3>
                         <p>Generally affordable and easy to find in garden centers or online.</p>
                     </div>
@@ -27,7 +27,7 @@ const StarterPlants = () => {
                 {/* card 3 */}
                 <div className='relative'>
                     <img src="https://i.ibb.co/VWSj5Pbv/positive-male-florist-holding-pot-with-flowering-plant-walking-greenhouse-front-view-gardening-job-b.jpg" alt="" />
-                    <div className='w-[80%] h-[200px] absolute -bottom-[20%] left-[10%] bg-amber-50 px-4 py-6 space-y-2'>
+                    <div className='w-[80%] h-[200px] absolute -bottom-[20%] left-[10%] bg-amber-50 text-black px-4 py-6 space-y-2'>
                         <h3 className='text-center text-2xl font-bold'>Fast Growing</h3>
                         <p>Encourages new plant parents with quick results and visible growth.</p>
                     </div>
