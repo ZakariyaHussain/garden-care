@@ -4,6 +4,7 @@ import Banner from '../Header/Banner';
 import { useLoaderData } from 'react-router';
 import NewPlant from '../NewPlant';
 import PlantMistakes from '../PlantMistakes';
+import StarterPlants from '../StarterPlants';
 
 
 
@@ -38,6 +39,7 @@ const Home = () => {
             </div>
             {/* Plant Mistakes */}
             <PlantMistakes></PlantMistakes>
+            <StarterPlants></StarterPlants>
         </div>
     );
 };

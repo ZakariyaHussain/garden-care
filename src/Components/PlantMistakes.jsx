@@ -5,7 +5,7 @@ const PlantMistakes = () => {
         <div className='mb-30'>
             <div className='text-center px-16 my-20'>
                 <h1 className='text-[25px] font-bold'>Plant Mistakes</h1>
-                <p>Many plant lovers unintentionally harm their plants by making common mistakes like overwatering, poor lighting.</p>
+                <p>Plant mistakes are common and can harm your greenery. Overwatering, poor lighting, wrong soil, and neglecting pests are just a few issues that can stunt growth or kill plants. Learning to avoid these errors helps your plants thrive, keeping them healthy, vibrant, and beautiful year-round with proper care and attention.</p>
             </div>
             <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6'>
                 {/* card 1 */}
